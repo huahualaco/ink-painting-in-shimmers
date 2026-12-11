@@ -1,352 +1,577 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<title>晨墨間 工筆水墨・寫意課程</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#F3EDE1}
-a{color:#8E3226}a:hover{color:#6B241B}
-h1,h2,h3,h4,p{margin:0}
-ol,ul{margin:0;padding-left:1.3em}
-li{margin:0 0 6px}
-</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>晨墨間｜2027 羊年春聯</title>
+<meta name="claude:search" content="晨墨間 2027 羊年手寫春聯介紹頁。深紅與墨黑配色的書畫品牌網頁，上方是主視覺與創作故事，下方以斗方格狀展示手繪羊款與書法款春聯，可加入購物車後複製訂單用 LINE 預訂。類似藝術家作品型錄或節慶商品頁。">
+<meta name="description" content="晨墨間 2027 丁未羊年手寫春聯：親筆手繪春聯、春聯訂製與新春揮毫活動。每張親筆、一張一款。">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;300;400;500;600&family=Noto+Sans+TC:wght@400;500&family=LXGW+WenKai+TC&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#721a17; --ink:#1c1514; --paper:#f7f0e0; --gold:#d9b27a; --cream:#f3e6cf;
+    --line:rgba(217,178,122,.45); --text:#3a2a25;
+    --head:"Noto Serif TC","Songti TC",serif;
+    --body:"Noto Sans TC","PingFang TC",sans-serif;
+  }
+  /* 字型比較用：網址後面加 ?font=kai 看楷體標題 */
+  .font-kai{ --head:"LXGW WenKai TC","Kaiti TC",serif; }
+
+  /* 整頁字體：蘭陽明體（細）。電腦有安裝會直接用；沒有的人看到的是細的思源宋體 */
+  :root{
+    --lanyang:"jf LanYangMing","jf-LanYangMing","LanYangMing","LanyangMing","蘭陽明體","jf 蘭陽明體","Noto Serif TC","Songti TC",serif;
+    --head:var(--lanyang); --body:var(--lanyang);
+  }
+  body{font-weight:300;letter-spacing:.03em}
+  h1,h2,h3,.brand b,.closing p,.drawer h2{font-weight:300!important}
+  .btn,.add,.cart-fab,.code{font-weight:400}
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  section,main{scroll-margin-top:80px}
+  body{font-family:var(--body);color:var(--text);background:var(--paper);line-height:1.8}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  header{background:var(--red);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .bar{max-width:1240px;margin:0 auto;padding:12px 64px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:baseline;gap:28px;color:var(--gold)}
+  .brand b{font-family:var(--head);font-weight:500;font-size:30px;letter-spacing:.12em}
+  .brand span{font-size:14px;letter-spacing:.3em}
+  .logo{width:64px;height:64px;border-radius:50%;display:block}
+  nav{display:flex;gap:32px;color:var(--cream);font-size:15px}
+  nav a:hover{color:var(--gold)}
+
+  .hero{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);min-height:640px}
+  .hero-text{padding:60px 64px 22px;display:flex;flex-direction:column;color:var(--cream);position:relative}
+  .hero-text .rule{width:88px;height:1px;background:var(--gold);margin-bottom:22px}
+  .eyebrow{color:var(--gold);letter-spacing:.18em;font-size:19px}
+  h1{font-family:var(--head);font-weight:400;font-size:clamp(40px,5.4vw,68px);line-height:1.42;letter-spacing:.06em;margin:36px 0 54px}
+  .hero .sub{color:var(--cream);font-family:var(--head);font-size:clamp(20px,2.2vw,26px);letter-spacing:.18em;margin:-34px 0 14px}
+  .hero .sub2{color:var(--gold);font-size:15px;letter-spacing:.2em;margin:0 0 40px}
+  .btns{display:flex;align-items:center;gap:28px}
+  .btn{display:inline-block;white-space:nowrap;padding:13px 40px;border:1px solid var(--gold);background:var(--red);color:var(--cream);letter-spacing:.12em}
+  .btn:hover{background:#8a221e}
+  .link{white-space:nowrap;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:4px;letter-spacing:.1em}
+  /* 墨線筆觸：<svg class="ink"><use href="#s-heng"/></svg>，顏色用 color 控制 */
+  .ink{display:block;fill:currentColor;pointer-events:none}
+  .hero-text>*{position:relative;z-index:1}
+  .hero-text>.ink-bg{position:absolute;z-index:0;color:var(--gold)}
+  .ink-bg.c{left:52%;bottom:150px;width:18px;height:18px;opacity:.5}
+  .ink-bg.d{left:56%;bottom:134px;width:11px;height:11px;opacity:.4}
+  .ink-bg.e{right:48px;top:46px;width:26px;height:26px;opacity:.45}
+  .ink-bg.f{right:84px;top:80px;width:12px;height:12px;opacity:.35}
+  .ink-bg.g{left:30px;bottom:96px;width:14px;height:14px;opacity:.3}
+  /* 一排墨點：大小不一、稍微高低錯落 */
+  .dots{display:flex;align-items:flex-end;gap:10px;color:var(--ink)}
+  .dots .ink{width:22px;height:22px}
+  .dots .ink:nth-child(2){width:13px;height:13px;margin-bottom:6px;opacity:.75}
+  .dots .ink:nth-child(3){width:9px;height:9px;margin-bottom:12px;opacity:.55}
+  .btn-ink{margin-left:auto;color:var(--gold);opacity:.8}
+  .story{position:relative;overflow:hidden}
+  .story .wrap{position:relative;z-index:1}
+  .story>.ink{position:absolute;color:var(--ink)}
+  .story>.ink.a{right:70px;bottom:26px;width:44px;height:44px;opacity:.4}
+  .story>.ink.b{right:40px;bottom:66px;width:20px;height:20px;opacity:.32}
+  .story>.ink.c{left:3%;top:20px;width:16px;height:16px;opacity:.3}
+  .under{margin:14px 0 6px}
+  .under.sm{margin:-10px 0 20px;color:var(--red)}
+  .under.gold{color:var(--gold);margin-bottom:26px}
+  .closing .ink{width:46px;height:46px;color:var(--red);display:inline-block;vertical-align:middle;margin-right:10px}
+  .hero-foot{margin-top:auto;border-top:1px solid rgba(217,178,122,.3);padding-top:12px;font-size:12px;letter-spacing:.25em;color:#bfae95}
+  .hero-img{background:url("works/tmp/hero.jpg") center/cover no-repeat;min-height:420px}
+
+  .story{background:var(--red);color:var(--cream)}
+  .story .wrap{max-width:1240px;margin:0 auto;padding:46px 64px 54px;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  .story h2{font-family:var(--head);font-weight:400;font-size:clamp(28px,3.4vw,42px);line-height:1.45;letter-spacing:.06em}
+  .story p{border-left:1px solid var(--line);padding:6px 0 18px 54px;font-size:18px;line-height:2.2}
+
+  .works{max-width:1240px;margin:0 auto;padding:46px 64px 30px}
+  .works h2{font-family:var(--head);font-weight:400;font-size:clamp(34px,4.2vw,52px);letter-spacing:.08em;color:var(--ink);padding-bottom:18px;border-bottom:1px solid #d8c3a8}
+  .series{padding:34px 0 30px;border-bottom:1px solid #d8c3a8}
+  .series h3{font-family:var(--head);font-weight:400;color:var(--red);font-size:22px;letter-spacing:.1em;margin-bottom:22px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .card{text-align:center}
+  .card img{width:100%;display:block;transition:transform .3s}
+  .grid.sq{grid-template-columns:repeat(5,1fr);gap:28px 22px}
+  .grid.sq .card img{aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(60,25,15,.35)) drop-shadow(0 10px 14px rgba(80,40,20,.18))}
+  .grid.tall{grid-template-columns:repeat(7,1fr);gap:18px}
+  .grid.tall .card img{aspect-ratio:400/1620;object-fit:cover;box-shadow:0 1px 2px rgba(60,25,15,.35),0 10px 18px rgba(80,40,20,.18)}
+  .card:hover img{transform:scale(1.04)}
+  .ph{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed #c9b293;color:#a08770;letter-spacing:.2em;font-size:15px;line-height:1.6}
+  .ph small{font-size:12px;letter-spacing:.1em}
+  .price{margin:-6px 0 22px;color:#7a5a48;font-size:15px;letter-spacing:.08em;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px}
+  .price s{color:#a99683;margin-right:4px}
+  .price b{font-weight:500;color:var(--red);font-size:18px}
+  .price em{font-style:normal;font-size:13px;color:var(--cream);background:var(--red);padding:1px 10px;letter-spacing:.15em}
+  .code i{font-style:normal;margin-left:8px;color:var(--ink);letter-spacing:.12em}
+  .code{display:block;margin-top:6px;letter-spacing:.2em;color:#7a5a48;font-size:14px}
+  .order{display:inline-block;margin-top:4px;font-size:13px;color:var(--red);border-bottom:1px solid rgba(114,26,23,.4)}
+
+  .closing{max-width:1240px;margin:0 auto;padding:30px 64px 56px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .closing p{font-family:var(--head);font-size:22px;color:var(--red);letter-spacing:.12em}
+  .closing .btn{background:var(--red)}
+  .closing small{display:block;color:#7a5a48;letter-spacing:.25em;font-size:13px;margin-top:8px}
+
+  /* 購物車 */
+  .add{margin-top:8px;padding:6px 16px;border:1px solid var(--red);background:transparent;color:var(--red);font:inherit;font-size:13px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+  .add:hover{background:var(--red);color:var(--cream)}
+  .add.done{background:var(--red);color:var(--cream)}
+  .cart-fab{position:fixed;right:20px;bottom:20px;z-index:20;display:flex;align-items:center;gap:8px;padding:12px 20px;border:1px solid var(--gold);background:var(--red);color:var(--cream);font:inherit;letter-spacing:.1em;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .cart-fab .n{min-width:22px;height:22px;border-radius:11px;background:var(--gold);color:var(--ink);font-size:13px;line-height:22px;text-align:center}
+  .cart-fab[hidden]{display:none}
+  .shade{position:fixed;inset:0;background:rgba(28,21,20,.5);z-index:30}
+  .drawer{position:fixed;right:0;top:0;bottom:0;width:min(380px,100%);background:var(--paper);z-index:31;display:flex;flex-direction:column;padding:24px;box-shadow:-8px 0 24px rgba(0,0,0,.2)}
+  .shade[hidden],.drawer[hidden]{display:none}
+  .drawer h2{font-family:var(--head);font-weight:500;color:var(--red);font-size:24px;letter-spacing:.1em;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d8c3a8;padding-bottom:12px}
+  .x{background:none;border:none;font-size:26px;color:var(--text);cursor:pointer;line-height:1}
+  .items{flex:1;overflow:auto;padding:12px 0}
+  .item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #e6d8c2}
+  .item img{width:56px;height:56px;object-fit:contain}
+  .item .name{flex:1;letter-spacing:.1em}
+  .item .name small{display:block;color:#7a5a48;font-size:12px}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:28px;height:28px;border:1px solid #c9b293;background:#fff8ec;font:inherit;cursor:pointer}
+  .empty{color:#7a5a48;padding:30px 0;text-align:center}
+  .drawer label{font-size:14px;color:#7a5a48;margin-top:8px}
+  .drawer textarea{width:100%;min-height:70px;margin-top:6px;padding:10px;border:1px solid #d8c3a8;background:#fffaf1;font:inherit;font-size:15px;resize:vertical}
+  .note{font-size:13px;color:#7a5a48;margin:12px 0 10px;line-height:1.7}
+  .drawer .btn{text-align:center}
+  .drawer .btn.off{opacity:.4;pointer-events:none}
+
+  /* 創作影片：新增影片就在 .videos 裡多放一個 <blockquote> */
+  .videos-wrap{background:var(--ink);color:var(--cream)}
+  .videos-wrap .inner{max-width:1240px;margin:0 auto;padding:50px 64px 60px}
+  .videos-wrap h2{font-family:var(--head);font-weight:400;font-size:clamp(30px,3.6vw,44px);letter-spacing:.08em;padding-bottom:16px;border-bottom:1px solid rgba(217,178,122,.3);margin-bottom:28px}
+  .videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;align-items:start}
+  .videos .instagram-media{margin:0!important;min-width:0!important;width:100%!important;background:#fff;border-radius:6px}
+  .videos .fallback{display:block;padding:40px 20px;text-align:center;color:var(--ink);letter-spacing:.1em}
+
+
+  /* 現場揮毫・關於 */
+  .live{background:var(--cream)}
+  .live .inner,.about .inner{max-width:1240px;margin:0 auto;padding:56px 64px 60px;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:start}
+  .live .eyebrow,.about .eyebrow{color:var(--red);font-size:15px;letter-spacing:.2em}
+  .live h2,.about h2{font-family:var(--head);font-weight:300;font-size:clamp(30px,3.6vw,44px);line-height:1.45;letter-spacing:.06em;color:var(--ink);margin:10px 0 18px}
+  .live p,.about p{font-size:17px;line-height:2.1;margin-bottom:14px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 22px}
+  .steps div{background:var(--paper);border-top:2px solid var(--red);padding:14px 16px}
+  .steps small{display:block;color:var(--red);letter-spacing:.2em;font-size:13px}
+  .steps b{font-family:var(--head);font-weight:400;font-size:19px;letter-spacing:.08em;color:var(--ink)}
+  .live .past{font-size:15px;color:#7a5a48}
+  .live .btn{margin-top:10px}
+  .live figure img{width:100%;border-radius:2px;box-shadow:0 10px 22px rgba(80,40,20,.2)}
+  .live figcaption{font-size:13px;color:#7a5a48;letter-spacing:.12em;margin-top:8px}
+  .about{background:var(--paper)}
+  .about .inner{grid-template-columns:1fr 1fr;border-top:1px solid #d8c3a8}
+  .cred{list-style:none;margin-top:8px}
+  .cred li{padding:14px 0;border-bottom:1px solid #e3d2bb;font-size:17px;letter-spacing:.06em;display:flex;gap:14px;align-items:baseline}
+  .cred li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);flex:none;transform:translateY(-2px)}
+
+
+  /* 作品與現場紀錄 */
+  .gallery{background:var(--paper)}
+  .gallery .inner{max-width:1240px;margin:0 auto;padding:56px 64px 40px;border-top:1px solid #d8c3a8}
+  .gallery .eyebrow{color:var(--red);font-size:15px;letter-spacing:.2em}
+  .gallery h2{font-family:var(--head);font-weight:300;font-size:clamp(30px,3.6vw,44px);letter-spacing:.06em;color:var(--ink);margin:10px 0 6px}
+  .gallery h3{font-family:var(--head);font-weight:300;color:var(--red);font-size:20px;letter-spacing:.12em;margin:30px 0 14px}
+  .masonry{columns:4 220px;column-gap:14px}
+  .masonry.two{columns:2 260px;max-width:620px}
+  .gi{display:block;break-inside:avoid;margin-bottom:14px;overflow:hidden;border-radius:2px;box-shadow:0 6px 14px rgba(80,40,20,.15)}
+  .gi img{width:100%;transition:transform .4s}
+  .gi:hover img{transform:scale(1.03)}
+  .lb{position:fixed;inset:0;z-index:40;background:rgba(28,21,20,.88);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+  .lb[hidden]{display:none}
+  .lb img{max-width:100%;max-height:100%;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+
+
+  .story .wrap.one{display:block}
+  .story .wrap.one h2{margin-bottom:24px}
+  .story .videos{max-width:420px}
+  .live .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .live .thumbs .gi{margin:0;aspect-ratio:1}
+  .live .thumbs img{height:100%;object-fit:cover}
+  html,body{overflow-x:hidden}
+  .mock{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:30px;align-items:end}
+  .mock p{grid-column:1/-1;font-size:13px;color:#7a5a48;letter-spacing:.15em}
+
+
+  /* 服務系統 */
+  .num{font-family:var(--head);color:var(--gold);font-size:44px;line-height:1;letter-spacing:.05em}
+  .lead{color:#7a5a48;font-size:17px;letter-spacing:.06em;margin:10px 0 8px}
+  .svc{background:var(--paper)}
+  .svc .inner{max-width:1240px;margin:0 auto;padding:56px 64px 20px}
+  .svc .eyebrow{color:var(--red);font-size:15px;letter-spacing:.2em}
+  .svc h2{font-family:var(--head);font-weight:300;font-size:clamp(28px,3.4vw,40px);letter-spacing:.06em;color:var(--ink);margin:8px 0 26px}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .svc-card{display:block;background:#fffaf0;border-top:3px solid var(--red);padding:24px 26px 22px;box-shadow:0 6px 16px rgba(80,40,20,.08);transition:transform .25s}
+  .svc-card:hover{transform:translateY(-3px)}
+  .svc-card small{color:var(--gold);font-size:22px;font-family:var(--head)}
+  .svc-card b{display:block;font-family:var(--head);font-weight:400;font-size:24px;letter-spacing:.12em;color:var(--ink);margin:4px 0 10px}
+  .svc-card p{font-size:15px;line-height:1.9;color:var(--text)}
+  .svc-card span{display:inline-block;margin-top:12px;color:var(--red);font-size:14px;letter-spacing:.1em}
+  .works h2{border-bottom:none!important}
+  .custom{background:var(--cream)}
+  .custom .inner{max-width:1240px;margin:0 auto;padding:56px 64px 60px}
+  .custom h2,.live h2{font-family:var(--head);font-weight:300;font-size:clamp(34px,4.2vw,52px);letter-spacing:.08em;color:var(--ink);margin-top:6px}
+  .cus-grid{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:20px;margin-top:26px}
+  .cus{background:var(--paper);padding:24px 26px;border-top:2px solid var(--red)}
+  .cus h3{font-family:var(--head);font-weight:400;color:var(--red);font-size:21px;letter-spacing:.12em;margin-bottom:12px}
+  .cus ul,.cus ol{padding-left:20px;line-height:2.1;font-size:16px}
+  .cus p{font-size:14px;color:#7a5a48;margin-top:10px}
+  .cus .btn{margin-top:16px}
+  .live .forms{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 18px}
+  .live .forms div{background:var(--paper);border-top:2px solid var(--red);padding:16px 18px}
+  .live .forms b{font-family:var(--head);font-weight:400;font-size:19px;letter-spacing:.1em;color:var(--ink)}
+  .live .forms p{font-size:15px;line-height:1.9;margin:6px 0 0}
+
+
+  .svc .inner{padding:44px 64px 10px!important;text-align:center}
+  .svc h2{margin:0 0 16px!important;font-size:clamp(24px,2.8vw,32px)!important}
+  .svc-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 0;font-size:17px;letter-spacing:.14em}
+  .svc-links a{color:var(--ink);padding:4px 22px;border-left:1px solid #d8c3a8;transition:color .2s}
+  .svc-links a:first-child{border-left:none}
+  .svc-links a:hover{color:var(--red)}
+  .svc-links small{color:var(--gold);font-family:var(--head);margin-right:8px;font-size:15px}
+
+  @media (max-width:860px){
+    .bar{padding:16px 22px}
+    .brand span{display:none}
+    nav{gap:12px;font-size:13px;overflow-x:auto;white-space:nowrap;margin-left:12px}
+    .logo{width:48px;height:48px}
+    .hero{grid-template-columns:1fr}
+    .hero-text{padding:44px 24px 20px}
+    .btn-ink,.ink-bg.e,.ink-bg.f{display:none}
+    .hero-img{order:-1;min-height:320px}
+    .story .wrap{grid-template-columns:1fr;padding:38px 24px;gap:20px}
+    .story p{border-left:none;border-top:1px solid var(--line);padding:20px 0 0}
+    .works,.closing{padding-left:24px;padding-right:24px}
+    .videos-wrap .inner{padding:40px 24px 46px}
+    .grid,.grid.sq{grid-template-columns:repeat(2,1fr)}
+    .grid.tall{grid-template-columns:repeat(3,1fr)}
+    .live .inner,.about .inner{grid-template-columns:1fr;padding:40px 24px 44px;gap:28px}
+    .steps{grid-template-columns:1fr}
+    .gallery .inner{padding:40px 24px 30px}
+    .svc .inner,.custom .inner{padding:40px 24px}
+    .svc .inner{padding:36px 16px 6px!important}
+    .svc h2{font-size:21px!important;letter-spacing:.04em!important}
+    .svc-links{font-size:14px;letter-spacing:.06em;flex-wrap:nowrap}
+    .svc-links a{padding:4px 14px;white-space:nowrap}
+    .svc-links small{display:none}
+    .svc-grid,.cus-grid,.live .forms{grid-template-columns:1fr}
+    .mock{grid-template-columns:1fr 1fr}
+    .grid.sq{gap:24px 14px}
+    .price{gap:4px 14px;font-size:14px}
+    .masonry{columns:2 140px;column-gap:10px}
+  }
+</style>
 </head>
 <body>
-<div style="background: #F3EDE1; color: #1F1D1A; font-family: 'Noto Sans TC', system-ui, sans-serif; font-size: 16px; line-height: 1.8; min-height: 100vh">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="ink-dry" x="-5%" y="-30%" width="110%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="4" result="edge"/>
+      <feDisplacementMap in="SourceGraphic" in2="edge" scale="4" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.16" numOctaves="3" seed="9" result="streak"/>
+      <feColorMatrix in="streak" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4 0 0 0 -1.35" result="mask"/>
+      <feComposite in="rough" in2="mask" operator="in"/>
+    </filter>
+    <filter id="ink-wet" x="-10%" y="-20%" width="120%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="2" result="edge"/>
+      <feDisplacementMap in="SourceGraphic" in2="edge" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="s-heng" viewBox="0 0 600 100" preserveAspectRatio="none">
+      <path filter="url(#ink-dry)" d="M14 52 C10 30 30 18 56 20 C150 26 270 22 390 28 C480 32 548 38 596 50 C556 56 470 60 380 64 C260 70 150 76 60 80 C30 82 16 70 14 52Z"/>
+      <path filter="url(#ink-wet)" d="M14 52 C10 30 30 18 56 20 C120 23 190 28 280 46 C190 62 120 72 60 80 C30 82 16 70 14 52Z"/>
+    </symbol>
+    <symbol id="s-wave" viewBox="0 0 600 160" preserveAspectRatio="none">
+      <path filter="url(#ink-dry)" d="M10 110 C20 90 44 84 70 92 C150 116 230 70 320 50 C420 28 520 40 594 70 C520 62 430 60 340 82 C250 104 170 140 80 136 C44 134 14 128 10 110Z"/>
+      <path filter="url(#ink-wet)" d="M10 110 C20 90 44 84 70 92 C120 106 170 96 250 82 C190 118 130 136 80 136 C44 134 14 128 10 110Z"/>
+    </symbol>
+    <symbol id="s-dot" viewBox="0 0 100 100">
+      <path filter="url(#ink-wet)" d="M30 20 C46 12 68 26 76 46 C84 66 74 86 56 86 C38 86 26 66 22 46 C18 34 20 24 30 20Z"/>
+    </symbol>
+  </defs>
+</svg>
+<script>if(/[?&]font=kai/.test(location.search))document.documentElement.classList.add('font-kai')</script>
 
-<header style="max-width: 1180px; margin: 0 auto; padding: 24px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-<div style="display: flex; align-items: center; gap: 12px">
-<div style="width: 40px; height: 40px; background: #9C3428; color: #F8F3EA; font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: 20px; display: flex; align-items: center; justify-content: center; border-radius: 3px">墨</div>
-<div style="font-family: 'Noto Serif TC', serif; font-weight: 600; font-size: 20px; letter-spacing: 0.15em">晨墨間</div>
-</div>
-<nav style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px">
-<a href="#path" style="color: #1F1D1A; text-decoration: none">學習路徑</a>
-<a href="#teacher" style="color: #1F1D1A; text-decoration: none">老師</a>
-<a href="#basic" style="color: #1F1D1A; text-decoration: none">基礎</a>
-<a href="#advanced" style="color: #1F1D1A; text-decoration: none">進階</a>
-<a href="#master" style="color: #1F1D1A; text-decoration: none">高階</a>
-<a href="#join" style="color: #1F1D1A; text-decoration: none">上課資訊</a>
-</nav>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html"><img class="logo" src="logo.jpg" alt="晨墨間 shimmers"></a>
+    <nav>
+      <a href="#works">春聯作品</a>
+      <a href="#custom">春聯訂製</a>
+      <a href="#live">揮春活動</a>
+      <a href="#about">關於</a>
+    </nav>
+  </div>
 </header>
 
-<section style="max-width: 1180px; margin: 0 auto; padding: 72px 24px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end">
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<div style="font-size: 14px; letter-spacing: 0.3em; color: #6E655A">成人工筆水墨・寫意美術課程</div>
-<h1 style="font-family: 'Noto Serif TC', serif; font-weight: 900; font-size: clamp(44px, 7vw, 88px); line-height: 1.15; letter-spacing: 0.04em">系統化學習彩墨<br></h1>
-<p style="font-size: 19px; color: #3D3832; max-width: 36em">墨分五色、宋人花鳥、絲毛動物、白描仕女，一路到個人創作、競賽。三個階段、兩條路線，每一期都帶走一件能裱、能掛的完成作品。</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px"><a href="#join" style="background: rgb(31, 29, 26); color: rgb(243, 237, 225); text-decoration: none; padding: 14px 30px; font-weight: 500; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">預約體驗課</a><a href="#path" style="color: rgb(31, 29, 26); text-decoration: none; padding: 14px 30px; font-weight: 500; border: 1px solid rgb(31, 29, 26); border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">往下滑看學習路徑</a></div>
-</div>
-
-</section>
-
-<section id="path" style="background: #1F1D1A; color: #EDE6D8">
-<div style="max-width: 1180px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 14px; letter-spacing: 0.3em; color: #B9AF9F">學習路徑</div>
-<h2 style="font-family: 'Noto Serif TC', serif; font-weight: 600; font-size: clamp(32px, 4.5vw, 52px); line-height: 1.3">三個階段，兩條路線</h2>
-<p style="max-width: 40em; color: #CFC6B6">先上一期共同的筆墨基礎，再依喜好選工筆或寫意，也可以兩條一起修。每期 8 堂，每堂 3 小時，以結業作品評估升階。</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
-<div style="border-top: 2px solid #EDE6D8; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'Noto Serif TC', serif; font-size: 44px; font-weight: 900">壹</span><span style="font-family: 'Noto Serif TC', serif; font-size: 26px; font-weight: 600">基礎</span></div>
-<div style="font-size: 14px; color: #B9AF9F">3 期・約 6 個月</div>
-<p>先用吉祥書畫小品練控墨與墨分五色，再選工筆宋代花鳥或寫意花卉。</p>
-<div style="font-size: 14px; color: #CFC6B6">結業作品：書畫小品一工筆（故宮宋畫臨本）、寫意小掛軸</div>
-</div>
-<div style="border-top: 2px solid #EDE6D8; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'Noto Serif TC', serif; font-size: 44px; font-weight: 900">貳</span><span style="font-family: 'Noto Serif TC', serif; font-size: 26px; font-weight: 600">進階</span></div>
-<div style="font-size: 14px; color: #B9AF9F">4 期・約 8–12 個月</div>
-<p>動物的絲毛與一筆成形，人物的白描、開臉與潑墨。</p>
-<div style="font-size: 14px; color: #CFC6B6">結業作品：動物、人物各一件</div>
-</div>
-<div style="border-top: 2px solid #9C3428; padding-top: 24px; display: flex; flex-direction: column; gap: 14px">
-<div style="display: flex; align-items: baseline; gap: 14px"><span style="font-family: 'Noto Serif TC', serif; font-size: 44px; font-weight: 900">參</span><span style="font-family: 'Noto Serif TC', serif; font-size: 26px; font-weight: 600">高階</span></div>
-<div style="font-size: 14px; color: #B9AF9F">每期 8 堂・完成一件精緻小品</div>
-<p>小品創作指導：畫給居家空間展示，或作為藝術訂製贈禮。</p>
-<div style="font-size: 14px; color: #CFC6B6">結業作品：每期一件可裝裱的原創小品</div>
-<div style="font-size: 14px; color: #CFC6B6">競賽・大全開作品指導另案報價</div>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
-<div style="background: #2A2723; padding: 28px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 600">工筆路線</h3>
-<p style="color: #CFC6B6">細線勾勒、層層分染。適合喜歡細節、享受慢慢堆疊顏色的人。</p>
-</div>
-<div style="background: #2A2723; padding: 28px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 600">寫意路線</h3>
-<p style="color: #CFC6B6">一筆到位、墨色交融。適合喜歡筆觸痛快、追求氣韻的人。</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="teacher" style="background: #E8E0D1">
-<div style="max-width: 1180px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 56px">
-<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1 1 340px; min-width: 0">
-<img src="images/shimmers-teacher-brand.jpg" alt="吳采穎老師於書畫團扇與春聯作品前示範" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block">
-</div>
-<div style="flex: 1.3 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<div style="font-size: 14px; letter-spacing: 0.3em; color: #5E564C">認識老師</div>
-<h2 style="font-family: 'Noto Serif TC', serif; font-weight: 600; font-size: clamp(36px, 5vw, 56px); line-height: 1.2">吳采穎 <span style="font-size: 0.45em; letter-spacing: 0.2em; color: #5E564C; font-weight: 400">WU TSAI YING</span></h2>
-<div style="font-size: 17px; color: #3D3832">晨墨間 shimmers 主理人・水墨書畫藝術家</div>
-<p style="color: #3D3832; font-size: 17px">在畫室長大，從小拿毛筆、磨墨。一路從臺南二中美術班、國立臺灣師範大學美術系到國立成功大學，創作橫跨水墨、工筆、書法與油畫。作品入選東京國際水墨畫展，並獲南投玉山美術獎水墨膠彩類全國首獎，由文化局典藏。</p>
-<p style="color: #3D3832; font-size: 17px">長年為企業設計書畫貴賓贈禮、帶領春聯與團扇工作坊，相信每個大人都能在一支筆、一滴墨裡，找到安靜下來的時間。</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<span style="border: 1px solid #A89C88; padding: 6px 14px; font-size: 14px">中等學校美術科教師證</span>
-<span style="border: 1px solid #A89C88; padding: 6px 14px; font-size: 14px">藝術生活科教師證</span>
-<span style="border: 1px solid #A89C88; padding: 6px 14px; font-size: 14px">雙語教學教師證</span>
-</div>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 600; border-bottom: 1px solid #A89C88; padding-bottom: 10px">藝術獲獎</h3>
-<ul style="padding-left: 1.1em">
-<li>南投玉山美術獎 水墨膠彩 全國首獎・文化局典藏</li>
-<li>國際水墨畫展 入選暨獎勵賞（東京）</li>
-<li>國際藝術大賞東京展 入選</li>
-<li>大墩美展 墨彩類 全國入選</li>
-<li>臺南美展 水墨類、西畫類 全國入選</li>
-<li>嘉義桃城美展 水墨類 全國優選</li>
-<li>臺積電書法篆刻大賞 全國佳作</li>
-</ul>
-</div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 600; border-bottom: 1px solid #A89C88; padding-bottom: 10px">展覽經歷</h3>
-<ul style="padding-left: 1.1em">
-<li>國立新美術館・東京六本木</li>
-<li>上野之森美術館・東京上野</li>
-<li>臺北藝術博覽會・松山文創園區</li>
-<li>聖荷西市區之門畫展・美國加州</li>
-<li>師大美術館・臺北</li>
-<li>大墩美展・臺中／玉山美術獎・南投</li>
-<li>臺南美展・臺南</li>
-</ul>
-</div>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 600; border-bottom: 1px solid #A89C88; padding-bottom: 10px">企業合作與講座</h3>
-<ul style="padding-left: 1.1em">
-<li>HTC VIVE Eagle 創作大使</li>
-<li>新光三越 春聯揮毫貴賓工作坊講師</li>
-<li>欣雄建設、友嘉集團、鶴森空調 書畫訂製貴賓贈禮</li>
-<li>Garmin 臺南廠區 現場揮毫</li>
-<li>誠品南西 文化銀行書藝春聯</li>
-<li>國立臺南大學 藝術領域雙語教學講座講師</li>
-<li>日本水上町中學校 台日交流書畫工作坊講師</li>
-</ul>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-<img src="images/teacher-with-award-work.jpg" alt="吳采穎與玉山美術獎首獎水墨人物作品合影" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 30%; display: block">
-<figcaption style="font-size: 14px; color: #5E564C">玉山美術獎 水墨膠彩類全國首獎作品</figcaption>
-</figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
-<img src="images/couplet-workshop-activities.jpg" alt="書畫春聯教學活動花絮" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
-<figcaption style="font-size: 14px; color: #5E564C">企業與品牌書畫春聯工作坊</figcaption>
-</figure>
-</div>
-</div>
-</section>
-
-<section id="basic" style="max-width: 1180px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 14px; letter-spacing: 0.3em; color: #6E655A">壹・基礎階段</div>
-<h2 style="font-family: 'Noto Serif TC', serif; font-weight: 600; font-size: clamp(32px, 4.5vw, 52px); line-height: 1.3">彩墨初階選課</h2>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 40px">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 13px; color: #6E655A; letter-spacing: 0.15em">基礎一｜共同必修</div>
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 26px; font-weight: 600">筆墨入門</h3>
-<p style="color: #3D3832">每堂完成一件小品書畫，當堂帶走。控墨與墨分五色，就練在每一件作品裡。</p>
-<ol>
-<li>柿柿如意｜書畫書籤</li>
-<li>花好月圓(繡球花)＋花開富貴(牡丹)書畫團扇<br></li>
-<li>室雅蘭香(蘭花)＋梅開五福(梅花)｜書畫團扇</li>
-<li>黑墨＋金墨｜書畫小、中斗方與紅包袋<br><ul dir="ltr"><li>咩煩惱，羊羊得意</li>
-<li>咩在怕，喜氣羊羊</li>
-<li>咩壓力，羊眉吐氣</li>
-<li>咩問題，好羊的！</li></ul></li>
-<li>彩墨大斗方雙面掛飾（上）<br><ul dir="ltr"><li>花開富貴（牡丹）／竹報平安（墨竹）</li></ul></li>
-<li>彩墨大斗方雙面掛飾（下）</li>
-<li>二〇二七丁未年三羊開泰書畫絹本年曆（上）<br></li>
-<li><span>二〇二七丁未年三羊開泰書畫絹本年曆（下）<br></span><ul dir="ltr"><li>羊眉吐氣（揚眉吐氣）</li>
-<li>喜氣羊羊（喜氣洋洋）</li>
-<li>羊羊得億（洋洋得意）</li></ul></li>
-</ol>
-</div>
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 13px; color: #6E655A; letter-spacing: 0.15em">基礎二｜工筆路線</div>
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 26px; font-weight: 600">宋代花鳥小品</h3>
-<p style="color: #3D3832">以宋人團扇作臨本，一期完成1-2件，<br>以台北故宮展品為主。</p>
-<ol>
-<li>賞析臨本、白描練習：鐵線描、蘭葉描</li>
-<li>起稿與過稿：拷貝到熟絹或熟宣</li>
-<li>正式勾線：枝、葉、花果、鳥分輕重</li>
-<li>底色與分染：葉片正反、枝幹</li>
-<li>花果分染：層層染出粉嫩與厚度</li>
-<li>鳥羽分區設色、絲毛</li>
-<li>罩染、統染、提染</li>
-<li>點睛、醒線、落款、鈐印</li>
-</ol>
-</div>
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 13px; color: #6E655A; letter-spacing: 0.15em">基礎三｜寫意路線</div>
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 26px; font-weight: 600">寫意花卉小品</h3>
-<p style="color: #3D3832">荷、牡丹、紫藤、蔬果，學習花青、赭石、胭脂與墨的調和</p>
-<ol>
-<li><ol style="cursor: default !important"></ol><p style="margin: 0">連年有餘｜荷葉潑墨、荷花勾瓣</p></li>
-<li>富貴平安｜牡丹沒骨點花與花瓶</li>
-<li>玉堂富貴｜玉蘭、海棠、牡丹同框</li>
-<li>紫氣東來｜紫藤用筆</li>
-<li>多子多福、金玉滿堂｜葡萄、枇杷</li>
-<li>百財聚來、事事平安｜白菜、柿子</li>
-<li>書畫小掛軸（上）</li>
-<li>書畫小掛軸（下）</li>
-</ol>
-<p style="margin: 0">吉祥如意、富貴長春、家和萬事興
-福滿堂、春風得意、平安喜樂</p></div>
-</div>
-<div style="border-top: 1px solid #C9BFAE; padding-top: 40px; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 13px; color: #6E655A; letter-spacing: 0.15em">基礎二｜可選臨本</div>
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 28px; font-weight: 600">從台北故宮挑一幅，臨一幅古代花鳥</h3>
-<p style="color: #3D3832; max-width: 40em">冊頁與團扇多在 25 公分見方上下，一期可完成一到兩件。第一堂依程度與喜好，和老師一起選定臨本。</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
-<img src="images/song-pingpo-bird.jpg" alt="宋〈蘋婆翎毛〉" style="width: 100%; aspect-ratio: 3 / 2; object-fit: contain; display: block; background: #E8E0D1">
-<figcaption style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Noto Serif TC', serif; font-size: 19px; font-weight: 600">宋〈蘋婆翎毛〉</span><span style="font-size: 14px; color: #6E655A">冊頁｜入門：果實分染、單鳥</span></figcaption>
-</figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
-<img src="images/five-dynasties-huang-quan-spring-flower-bird.jpg" alt="五代後蜀 黃筌〈春花鳥〉" style="width: 100%; aspect-ratio: 3 / 2; object-fit: contain; display: block; background: #E8E0D1">
-<figcaption style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Noto Serif TC', serif; font-size: 19px; font-weight: 600">五代後蜀 黃筌〈春花鳥〉</span><span style="font-size: 14px; color: #6E655A">冊頁｜入門：白花提粉、鳥羽設色</span></figcaption>
-</figure>
-<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
-<img src="images/song-li-zhongxuan-flower-butterfly.jpg" alt="宋 李仲宣〈花蝶〉" style="width: 100%; aspect-ratio: 3 / 2; object-fit: contain; display: block; background: #E8E0D1">
-<figcaption style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Noto Serif TC', serif; font-size: 19px; font-weight: 600">宋 李仲宣〈花蝶〉</span><span style="font-size: 14px; color: #6E655A">團扇｜宋元名人花鳥合璧冊｜進階：多種花草與蝶</span></figcaption>
-</figure>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 14px; color: #6E655A">其他可選臨本</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 28px; font-size: 15px">
-<div>徐崇嗣〈枇杷綬帶〉</div>
-<div>吳炳〈榴開見子〉</div>
-<div>李迪〈穀豐安樂〉</div>
-<div>崔慤〈杞實鵪鶉〉</div>
-<div>黃筌〈蘋婆山鳥〉</div>
-<div>林椿〈杏花春鳥〉</div>
-<div>馬逵〈春叢文蝶〉</div>
-<div>李安忠〈竹鳩圖〉</div>
-</div>
-<div style="font-size: 13px; color: #6E655A">圖片來源：國立故宮博物院</div>
-</div>
-</div>
-</section>
-
-<section id="advanced" style="background: #E8E0D1">
-<div style="max-width: 1180px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<div style="font-size: 14px; letter-spacing: 0.3em; color: #5E564C">貳・進階階段</div>
-<h2 style="font-family: 'Noto Serif TC', serif; font-weight: 600; font-size: clamp(32px, 4.5vw, 52px); line-height: 1.3">畫出會呼吸的動物與人物</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
-<div style="background: #F3EDE1; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<div style="font-size: 13px; color: #5E564C; letter-spacing: 0.15em">進階一</div>
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 23px; font-weight: 600">工筆動物</h3>
-<p style="color: #3D3832">鳥羽分區、乾筆絲毛、毛流方向。臨本：李安忠〈竹鳩圖〉、〈野卉秋鶉〉，宋人〈富貴花狸圖〉。</p>
-</div>
-<div style="background: #F3EDE1; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<div style="font-size: 13px; color: #5E564C; letter-spacing: 0.15em">進階二</div>
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 23px; font-weight: 600">寫意動物</h3>
-<p style="color: #3D3832">小雞、雀鳥、魚、蝦、蟹，幾筆寫出形體。參考八大山人與齊白石。</p>
-</div>
-<div style="background: #F3EDE1; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<div style="font-size: 13px; color: #5E564C; letter-spacing: 0.15em">進階三</div>
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 23px; font-weight: 600">工筆人物</h3>
-<p style="color: #3D3832">高古游絲描、鐵線描，仕女開臉與服飾設色。前半期臨台北故宮唐人〈宮樂圖〉局部，後半期參考何家英的當代工筆人物，完成一幅自己的人物小品。</p>
-</div>
-<div style="background: #F3EDE1; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<div style="font-size: 13px; color: #5E564C; letter-spacing: 0.15em">進階四</div>
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 23px; font-weight: 600">寫意人物</h3>
-<p style="color: #3D3832">速寫、減筆、潑墨衣紋與彩墨人像。臨本：當代寫意人物任選。</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="master" style="max-width: 1180px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 56px">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<div style="font-size: 14px; letter-spacing: 0.3em; color: #6E655A">參・高階階段</div>
-<h2 style="font-family: 'Noto Serif TC', serif; font-weight: 600; font-size: clamp(32px, 4.5vw, 52px); line-height: 1.3">走進創作，<br>畫進生活</h2>
-<p style="color: #3D3832; font-size: 20px">高階課程以小品創作指導為主，8堂完成一件精緻小作品，作品用於居家空間展示，或作為藝術訂製贈禮送給重要的人。</p>
-<p style="color: #3D3832; font-size: 20px">準備投件美展的學員，可另外申請年度制的「競賽・大全開作品指導」專案，另案報價。</p>
-</div>
-<div style="flex: 1 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<div style="border: 1px solid #C9BFAE; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 600">創作流程</h3>
-<ul>
-<li>寫生與取材</li>
-<li>小稿三版構圖</li>
-<li>主賓、虛實、留白</li>
-<li>放大稿與完成作品</li>
-</ul>
-</div>
-<div style="border: 1px solid #C9BFAE; padding: 28px; display: flex; flex-direction: column; gap: 12px">
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 600">完成與收藏</h3>
-<ul>
-<li>一對一評圖</li>
-<li>依居家空間或贈禮對象定尺幅</li>
-<li>題款、鈐印、裝裱建議</li>
-<li>連續上課可發展成系列作品</li>
-</ul>
-</div>
-<div style="grid-column: 1 / -1; background: #1F1D1A; color: #EDE6D8; padding: 28px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
-<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 13px; color: #B9AF9F; letter-spacing: 0.15em">專案指導・另案報價</div>
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 22px; font-weight: 600">競賽・大全開作品指導</h3>
-<p style="color: #CFC6B6">以 90×180 公分大全開作品投件美展：選展與歷屆作品研究、構圖與放大稿、分區製作、一對一評圖，到裝裱、攝影與送件全程陪跑。依作品內容與時程個別報價。</p>
-<p style="color: #B9AF9F; font-size: 14px">可評估美展：台南美術展、高雄獎、大墩美展、桃源美展、磺溪美展、玉山美術獎、全國美術展覽會（規格依當年簡章為準）</p>
-</div>
-<a href="#join" style="background: #9C3428; color: #FBF6EE; text-decoration: none; padding: 12px 24px; font-weight: 500; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">洽詢報價</a>
-</div>
-</div>
+<section class="hero">
+  <div class="hero-text">
+    <div class="rule"></div>
+    <div class="eyebrow">2027 丁未羊年春聯</div>
+    <h1>晨光入墨</h1>
+    <p class="sub">以東方筆墨紀錄專屬時刻</p>
+    <p class="sub2">手繪春聯・春聯訂製・新春揮毫活動</p>
+    <div class="btns">
+      <a class="btn" href="#works">看羊年春聯</a>
+      <a class="link" href="#services">春聯訂製・揮春活動</a>
+      <span class="dots btn-ink" aria-hidden="true"><svg class="ink"><use href="#s-dot"/></svg><svg class="ink"><use href="#s-dot"/></svg><svg class="ink"><use href="#s-dot"/></svg></span>
+    </div>
+    <svg class="ink ink-bg e" aria-hidden="true"><use href="#s-dot"/></svg>
+    <svg class="ink ink-bg f" aria-hidden="true"><use href="#s-dot"/></svg>
+    <svg class="ink ink-bg g" aria-hidden="true"><use href="#s-dot"/></svg>
+    <svg class="ink ink-bg c" aria-hidden="true"><use href="#s-dot"/></svg>
+    <svg class="ink ink-bg d" aria-hidden="true"><use href="#s-dot"/></svg>
+    <div class="hero-foot">台南書畫・晨墨間</div>
+  </div>
+  <div class="hero-img" role="img" aria-label="羊年手繪春聯作品"></div>
 </section>
 
 
 
-<section id="join" style="background: #1F1D1A; color: #EDE6D8">
-<div style="max-width: 1180px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 56px">
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<div style="font-size: 14px; letter-spacing: 0.3em; color: #B9AF9F">上課資訊</div>
-<h2 style="font-family: 'Noto Serif TC', serif; font-weight: 600; font-size: clamp(32px, 4.5vw, 48px); line-height: 1.3">零基礎也能開始</h2>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px">
-<div><div style="font-size: 13px; color: #B9AF9F">每期</div><div style="font-family: 'Noto Serif TC', serif; font-size: 22px">8 堂・每堂 3 小時</div></div>
-<div><div style="font-size: 13px; color: #B9AF9F">班級人數</div><div style="font-family: 'Noto Serif TC', serif; font-size: 22px">精緻小班制・8 人滿班</div></div>
-<div style="grid-column: 1 / -1"><div style="font-size: 13px; color: #B9AF9F">上課時段</div><div style="display: flex; flex-direction: column; gap: 4px; font-family: 'Noto Serif TC', serif; font-size: 20px"><div>週二、四、五　18:00–21:00</div><div>週六　09:00–12:00 / 13:30-16:30(滿) / 15:00–18:00</div><div>週日　09:00–12:00（滿）/ 13:00–16:00</div></div></div>
-<div><div style="font-size: 13px; color: #B9AF9F">學費</div><div style="font-family: 'Noto Serif TC', serif; font-size: 22px"><p data-pm-slice="1 1 []" style="max-width: 100%; font-size: 19px; width: 378px">期課75折優惠 $9000（原價＄12000） 每期8堂課，共24小時（期課課程為每週至少一堂，需於第一堂課到第八堂課結束前上完，請假亦提供line預約週兼任一上課時段補課）<br></p></div></div>
-
-</div>
-<div style="font-size: 13px; color: #B9AF9F; font-family: &quot;Noto Sans TC&quot;, system-ui, sans-serif">材料費</div><p style="color: rgb(207, 198, 182)">基礎課程學費包含共用材料用具費用。<br>進階、高階課程不包含個人材料費用，可請老師代為採購。</p><p data-pm-slice="1 1 []" style="color: rgb(207, 198, 182)">手把手逐步教學，可以選擇讓老師改畫或維持自己的畫面進程。</p><div style="color: #CFC6B6"><div>實體課學員可加入skool晨墨間社群線上學習資源。<br></div></div><div style="grid-column: 1 / -1"><div style="font-size: 13px; color: #B9AF9F">上課地點</div><div style="font-family: 'Noto Serif TC', serif; font-size: 22px">童黏童畫藝術設計教室</div><div style="color: #CFC6B6">台南市東區崇德十九街 76 號</div><a href="tel:0960326862" style="color: #EDE6D8; font-size: 18px; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center">0960-326-862&nbsp; 糖糖主任</a></div></div>
-<div style="flex: 1 1 340px; min-width: 0; background: #F3EDE1; color: #1F1D1A; padding: 36px; display: flex; flex-direction: column; gap: 18px; align-self: flex-start">
-<h3 style="font-family: 'Noto Serif TC', serif; font-size: 26px; font-weight: 600">單堂體驗課</h3>
-<p style="color: #3D3832">三小時，從磨墨、調五色墨階開始，帶走一張自己畫的「柿柿如意」書畫書籤。</p>
-<div style="font-family: 'Noto Serif TC', serif; font-size: 20px"><p data-pm-slice="1 1 []">單堂3H體驗課 $1500（班內生介紹9折優惠價：＄1350）</p></div>
-<a href="tel:0960326862" style="background: #9C3428; color: #FBF6EE; text-decoration: none; padding: 14px 28px; font-weight: 500; border-radius: 2px; text-align: center; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 20px">來電預約 0960-326-862 糖糖主任</a>
-</div>
-</div>
-<div style="border-top: 1px solid #3A3631">
-<div style="max-width: 1180px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #B9AF9F">
-<div>晨墨間 / Wu Tsai Ying / shimmers.tw</div>
-<div>上課地點：童黏童畫藝術設計教室・台南市東區崇德十九街 76 號・0960-326-862</div>
-</div>
-</div>
+<section class="svc" id="services">
+  <div class="inner">
+    <h2>三種方式，把祝福帶回家</h2>
+    <nav class="svc-links">
+      <a href="#works"><small>01</small>春聯作品</a>
+      <a href="#custom"><small>02</small>春聯訂製</a>
+      <a href="#live"><small>03</small>揮春活動</a>
+    </nav>
+  </div>
 </section>
 
-</div>
+<main class="works" id="works">
+  <div class="num">01</div>
+  <h2 style="border-bottom:none;padding-bottom:0">春聯作品</h2>
+  <p class="lead">2027 丁未羊年・手繪原作，每張親筆、一張一款，皆附包裝袋與紙卡。</p>
+  <span class="dots under" aria-hidden="true"><svg class="ink"><use href="#s-dot"/></svg><svg class="ink"><use href="#s-dot"/></svg><svg class="ink"><use href="#s-dot"/></svg></span>
+
+  <div class="series">
+    <h3>手繪羊款・斗方</h3>
+    <p class="price"><span>17 × 17 cm</span><span>黑墨 <s>$150</s> <b>$132</b></span><span>黑墨＋金墨 <s>$200</s> <b>$176</b></span><em>全品項 88 折</em></p>
+    <div class="grid sq">
+      <div class="card"><img src="works/A01.webp" alt="手繪羊款・斗方 A01" loading="lazy"><span class="code">A01<i>財</i></span><button class="add" data-code="A01" data-kind="手繪羊款・斗方｜財" data-img="works/A01.webp">加入購物車</button></div>
+      <div class="card"><img src="works/A02.webp" alt="手繪羊款・斗方 A02" loading="lazy"><span class="code">A02<i>財</i></span><button class="add" data-code="A02" data-kind="手繪羊款・斗方｜財" data-img="works/A02.webp">加入購物車</button></div>
+      <div class="card"><img src="works/A03.webp" alt="手繪羊款・斗方 A03" loading="lazy"><span class="code">A03<i>財</i></span><button class="add" data-code="A03" data-kind="手繪羊款・斗方｜財" data-img="works/A03.webp">加入購物車</button></div>
+      <div class="card"><img src="works/A04.webp" alt="手繪羊款・斗方 A04" loading="lazy"><span class="code">A04<i>平安</i></span><button class="add" data-code="A04" data-kind="手繪羊款・斗方｜平安" data-img="works/A04.webp">加入購物車</button></div>
+      <div class="card"><img src="works/A05.webp" alt="手繪羊款・斗方 A05" loading="lazy"><span class="code">A05<i>財</i></span><button class="add" data-code="A05" data-kind="手繪羊款・斗方｜財" data-img="works/A05.webp">加入購物車</button></div>
+      <div class="card"><img src="works/A06.webp" alt="手繪羊款・斗方 A06" loading="lazy"><span class="code">A06<i>順</i></span><button class="add" data-code="A06" data-kind="手繪羊款・斗方｜順" data-img="works/A06.webp">加入購物車</button></div>
+      <div class="card"><img src="works/A07.webp" alt="手繪羊款・斗方 A07" loading="lazy"><span class="code">A07<i>羊年大吉</i></span><button class="add" data-code="A07" data-kind="手繪羊款・斗方｜羊年大吉" data-img="works/A07.webp">加入購物車</button></div>
+      <div class="card"><img src="works/A08.webp" alt="手繪羊款・斗方 A08" loading="lazy"><span class="code">A08<i>羊年大吉</i></span><button class="add" data-code="A08" data-kind="手繪羊款・斗方｜羊年大吉" data-img="works/A08.webp">加入購物車</button></div>
+    </div>
+  </div>
+
+  <div class="series">
+    <h3>書法款・斗方</h3>
+    <p class="price"><span>17 × 17 cm</span><span>黑墨 <s>$150</s> <b>$132</b></span><span>黑墨＋金墨 <s>$200</s> <b>$176</b></span><em>全品項 88 折</em></p>
+    <div class="grid sq">
+      <div class="card"><img src="works/B01.webp" alt="書法款・斗方 B01" loading="lazy"><span class="code">B01<i>喜氣</i></span><button class="add" data-code="B01" data-kind="書法款・斗方｜喜氣" data-img="works/B01.webp">加入購物車</button></div>
+      <div class="card"><img src="works/B02.webp" alt="書法款・斗方 B02" loading="lazy"><span class="code">B02<i>名羊四海</i></span><button class="add" data-code="B02" data-kind="書法款・斗方｜名羊四海" data-img="works/B02.webp">加入購物車</button></div>
+      <div class="card"><img src="works/B03.webp" alt="書法款・斗方 B03" loading="lazy"><span class="code">B03<i>羊年大吉</i></span><button class="add" data-code="B03" data-kind="書法款・斗方｜羊年大吉" data-img="works/B03.webp">加入購物車</button></div>
+      <div class="card"><img src="works/B04.webp" alt="書法款・斗方 B04" loading="lazy"><span class="code">B04<i>羊開泰</i></span><button class="add" data-code="B04" data-kind="書法款・斗方｜羊開泰" data-img="works/B04.webp">加入購物車</button></div>
+      <div class="card"><img src="works/B05.webp" alt="書法款・斗方 B05" loading="lazy"><span class="code">B05<i>招財進寶</i></span><button class="add" data-code="B05" data-kind="書法款・斗方｜招財進寶" data-img="works/B05.webp">加入購物車</button></div>
+      <div class="card"><img src="works/B06.webp" alt="書法款・斗方 B06 羊名立萬" loading="lazy"><span class="code">B06<i>羊名立萬</i></span><button class="add" data-code="B06" data-kind="書法款・斗方｜羊名立萬" data-img="works/B06.webp">加入購物車</button></div>
+    </div>
+  </div>
+
+  <div class="series">
+    <h3>特大斗方</h3>
+    <p class="price"><span>34 × 34 cm</span><span><s>$480</s> <b>$422</b></span><em>全品項 88 折</em></p>
+    <div class="grid sq">
+      <div class="card"><img src="works/D01.webp" alt="特大斗方 D01" loading="lazy"><span class="code">D01<i>羊羊得億</i></span><button class="add" data-code="D01" data-kind="特大斗方｜羊羊得億" data-img="works/D01.webp">加入購物車</button></div>
+      <div class="card"><img src="works/D02.webp" alt="特大斗方 D02" loading="lazy"><span class="code">D02<i>平安喜樂</i></span><button class="add" data-code="D02" data-kind="特大斗方｜平安喜樂" data-img="works/D02.webp">加入購物車</button></div>
+    </div>
+  </div>
+
+  <div class="series">
+    <h3>條幅春聯</h3>
+    <p class="price"><span>約 17 × 69 cm</span><span>黑墨 <s>$350</s> <b>$308</b></span><span>黑墨＋金墨／金墨 <s>$480</s> <b>$422</b></span><em>全品項 88 折</em></p>
+    <div class="grid tall">
+      <div class="card"><img src="works/C01.jpg" alt="條幅春聯 C01" loading="lazy"><span class="code">C01<i>咩日客滿</i></span><button class="add" data-code="C01" data-kind="條幅春聯｜咩日客滿" data-img="works/C01.jpg">加入購物車</button></div>
+      <div class="card"><img src="works/C02.jpg" alt="條幅春聯 C02" loading="lazy"><span class="code">C02<i>財華羊億</i></span><button class="add" data-code="C02" data-kind="條幅春聯｜財華羊億" data-img="works/C02.jpg">加入購物車</button></div>
+      <div class="card"><img src="works/C03.jpg" alt="條幅春聯 C03" loading="lazy"><span class="code">C03<i>羊羊得億</i></span><button class="add" data-code="C03" data-kind="條幅春聯｜羊羊得億" data-img="works/C03.jpg">加入購物車</button></div>
+      <div class="card"><img src="works/C04.jpg" alt="條幅春聯 C04" loading="lazy"><span class="code">C04<i>喜氣羊羊</i></span><button class="add" data-code="C04" data-kind="條幅春聯｜喜氣羊羊" data-img="works/C04.jpg">加入購物車</button></div>
+      <div class="card"><img src="works/C05.jpg" alt="條幅春聯 C05" loading="lazy"><span class="code">C05<i>財華羊億</i></span><button class="add" data-code="C05" data-kind="條幅春聯｜財華羊億" data-img="works/C05.jpg">加入購物車</button></div>
+      <div class="card"><img src="works/C06.jpg" alt="條幅春聯 C06" loading="lazy"><span class="code">C06<i>幸福羊億</i></span><button class="add" data-code="C06" data-kind="條幅春聯｜幸福羊億" data-img="works/C06.jpg">加入購物車</button></div>
+      <div class="card"><img src="works/C07.jpg" alt="條幅春聯 C07" loading="lazy"><span class="code">C07<i>財華羊億</i></span><button class="add" data-code="C07" data-kind="條幅春聯｜財華羊億" data-img="works/C07.jpg">加入購物車</button></div>
+    </div>
+    <div class="mock">
+      <a class="gi" href="works/g/m1.jpg"><img src="works/g/m1.jpg" alt="條幅春聯示意" loading="lazy"></a>
+      <a class="gi" href="works/g/m2.jpg"><img src="works/g/m2.jpg" alt="條幅春聯示意" loading="lazy"></a>
+      <p>掛起來的樣子（示意）</p>
+    </div>
+  </div>
+</main>
+
+<section class="custom" id="custom">
+  <div class="inner">
+    <div class="num">02</div>
+    <h2>春聯訂製</h2>
+    <p class="lead">想寫的字、店名或公司名稱告訴我，依你的願望親筆書寫。</p>
+    <div class="cus-grid">
+      <div class="cus">
+        <h3>宣紙手寫</h3>
+        <ul>
+          <li>斗方春聯</li>
+          <li>條幅春聯</li>
+          <li>紅包袋</li>
+          <li>團扇</li>
+          <li>掛飾</li>
+        </ul>
+        <p>黑墨或黑墨＋金墨，可指定吉祥話與落款。</p>
+      </div>
+      <div class="cus">
+        <h3>彩色印刷春聯</h3>
+        <ul>
+          <li>手繪原作印刷，厚紙、室內佳</li>
+          <li>企業、店家大量訂購</li>
+          <li>可加印企業 LOGO</li>
+        </ul>
+        <p>數量與包裝依需求報價。</p>
+      </div>
+      <div class="cus how">
+        <h3>訂製流程</h3>
+        <ol>
+          <li>用 LINE 告訴我品項、想寫的字、數量</li>
+          <li>確認內容與報價</li>
+          <li>親筆書寫、包裝</li>
+          <li>寄送或約定取件</li>
+        </ol>
+        <a class="btn" href="https://lin.ee/nyVuw0N">LINE 詢問訂製</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="lb" id="lb" hidden><img alt=""></div>
+
+
+
+
+
+
+
+<section class="live" id="live">
+  <div class="inner">
+    <div>
+      <div class="num">03</div>
+      <h2>揮春活動</h2>
+      <p class="lead">百貨、企業、店家與親子活動，把書法春聯帶到現場。</p>
+      <div class="forms">
+        <div><b>老師現場揮毫</b><p>來賓從精選吉祥話挑一句，吳采穎以黑墨或金墨現場書寫，說一句寓意，裝袋送給來賓。</p></div>
+        <div><b>來賓揮春體驗</b><p>帶貴賓、親子或員工一起拿起毛筆，寫一張自己的春聯帶回家。</p></div>
+      </div>
+      <p class="past">曾在新光三越台南小北門現場揮毫，並受邀再次回去；也為接待中心辦過揮春體驗親子工作坊；誠品南西店叫春大街牛年、虎年參展品牌。</p>
+      <a class="btn" href="https://lin.ee/nyVuw0N">邀請揮春活動</a>
+    </div>
+    <figure>
+      <img src="works/live.jpg" alt="吳采穎在新光三越台南小北門現場揮春" loading="lazy">
+      <figcaption>新光三越台南小北門・現場揮春</figcaption>
+      <div class="thumbs">
+        <a class="gi" href="works/g/e1.jpg"><img src="works/g/e1.jpg" alt="接待中心揮春體驗親子工作坊" loading="lazy"></a>
+        <a class="gi" href="works/g/e2.jpg"><img src="works/g/e2.jpg" alt="接待中心揮春體驗親子工作坊" loading="lazy"></a>
+        <a class="gi" href="works/g/e3.jpg"><img src="works/g/e3.jpg" alt="接待中心揮春體驗親子工作坊" loading="lazy"></a>
+      </div>
+      <figcaption>接待中心・揮春體驗親子工作坊</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="inner">
+    <div>
+      <div class="eyebrow">關於晨墨間</div>
+      <h2>一張春聯，<br>寫進一個新年願望</h2>
+      <p>晨墨間 shimmers 是書畫家吳采穎的春聯品牌。每一款年畫春聯都由她親手繪製，畫裡寫進一個新年願望，貼在門口，就是一家人一整年的祝福。</p>
+    </div>
+    <ul class="cred">
+      <li>書畫創作十八年</li>
+      <li>臺灣師大美術系</li>
+      <li>作品展於日本國立新美術館</li>
+      <li>南投玉山美術獎 水墨膠彩類首獎</li>
+      <li>誠品南西店叫春大街 牛年、虎年參展品牌</li>
+    </ul>
+  </div>
+</section>
+
+<section class="story" id="videos">
+  <svg class="ink a" aria-hidden="true"><use href="#s-dot"/></svg>
+  <svg class="ink b" aria-hidden="true"><use href="#s-dot"/></svg>
+  <svg class="ink c" aria-hidden="true"><use href="#s-dot"/></svg>
+  <div class="wrap one">
+    <h2>創作影片</h2>
+    <div class="videos">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dgurkw3gGyn/" data-instgrm-version="14">
+        <a class="fallback" href="https://www.instagram.com/reel/Dgurkw3gGyn/" target="_blank" rel="noopener">在 Instagram 看這支影片 →</a>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div>
+    <p>限量手寫・可訂製</p>
+    <small>告訴我款號，或想寫的字</small>
+  </div>
+  <a class="btn" href="https://lin.ee/nyVuw0N">用 LINE 預訂</a>
+</section>
+
+<button class="cart-fab" id="fab" hidden>購物車 <span class="n" id="count">0</span></button>
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="購物車">
+  <h2>購物車 <button class="x" id="close" aria-label="關閉">×</button></h2>
+  <div class="items" id="items"></div>
+  <label for="memo">備註：想寫的字、尺寸、需要的日期</label>
+  <textarea id="memo" placeholder="例如：B02 想改寫店名；1/20 前要拿到"></textarea>
+  <p class="note">按下面的按鈕會複製你的訂單並打開 LINE，在對話框貼上送出就好，我會回覆價格與取件方式。</p>
+  <a class="btn" id="send" href="https://lin.ee/nyVuw0N">複製訂單，用 LINE 送出</a>
+</aside>
+
+<script>
+(function(){
+  var KEY='shimmers-cart-2027', cart={};
+  try{cart=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  var $=function(id){return document.getElementById(id)};
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
+  function total(){var n=0;for(var k in cart)n+=cart[k].q;return n}
+  function render(){
+    var n=total();$('count').textContent=n;$('fab').hidden=n===0;
+    var box=$('items');box.innerHTML='';
+    if(!n){box.innerHTML='<p class="empty">購物車是空的</p>'}
+    Object.keys(cart).sort().forEach(function(k){
+      var it=cart[k],row=document.createElement('div');row.className='item';
+      row.innerHTML=(it.img?'<img src="'+it.img+'" alt="">':'<span style="width:56px"></span>')+'<div class="name">'+k+'<small>'+it.kind+'</small></div><div class="qty"><button data-d="-1" aria-label="減少">−</button><span>'+it.q+'</span><button data-d="1" aria-label="增加">＋</button></div>';
+      row.querySelectorAll('button').forEach(function(b){b.onclick=function(){it.q+=+b.dataset.d;if(it.q<=0)delete cart[k];save();render()}});
+      box.appendChild(row);
+    });
+    $('send').classList.toggle('off',!n);
+    document.querySelectorAll('.add').forEach(function(b){var c=cart[b.dataset.code];b.classList.toggle('done',!!c);b.textContent=c?'已加入 '+c.q+' 張':'加入購物車'});
+  }
+  function open(v){$('drawer').hidden=!v;$('shade').hidden=!v}
+  document.querySelectorAll('.add').forEach(function(b){b.onclick=function(){
+    var k=b.dataset.code;cart[k]=cart[k]||{q:0,kind:b.dataset.kind,img:b.dataset.img};cart[k].q++;save();render();
+  }});
+  $('fab').onclick=function(){open(true)};$('close').onclick=$('shade').onclick=function(){open(false)};
+  $('send').onclick=function(){
+    var lines=['晨墨間 2027 羊年春聯訂購'];
+    Object.keys(cart).sort().forEach(function(k){lines.push(k+'（'+cart[k].kind+'）× '+cart[k].q)});
+    var m=$('memo').value.trim();if(m)lines.push('備註：'+m);
+    try{navigator.clipboard.writeText(lines.join('\n')).catch(function(){})}catch(e){}
+  };
+  render();
+})();
+</script>
+<script>
+(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');
+document.querySelectorAll('.gi').forEach(function(a){a.onclick=function(e){e.preventDefault();im.src=a.href;lb.hidden=false}});
+lb.onclick=function(){lb.hidden=true;im.src=''};})();
+</script>
+<script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>

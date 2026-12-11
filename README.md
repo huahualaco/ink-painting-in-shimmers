@@ -1,4 +1,10 @@
-# 晨墨間・工筆水墨課程（ink-painting-in-shimmers）
+# 晨墨間 shimmers 網站（ink-painting-in-shimmers）
+
+- 首頁 `/`：2027 羊年春聯
+- `/ink-art-class/`：工筆水墨課程介紹
+- `/spring/`：舊網址，自動轉到首頁
+
+## 工筆水墨課程
 
 大人彩墨課（工筆水墨）課程介紹網頁的設計稿原始檔。
 
