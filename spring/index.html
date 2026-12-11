@@ -228,6 +228,15 @@
   .live .forms b{font-family:var(--head);font-weight:400;font-size:19px;letter-spacing:.1em;color:var(--ink)}
   .live .forms p{font-size:15px;line-height:1.9;margin:6px 0 0}
 
+
+  .svc .inner{padding:44px 64px 10px!important;text-align:center}
+  .svc h2{margin:0 0 16px!important;font-size:clamp(24px,2.8vw,32px)!important}
+  .svc-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 0;font-size:17px;letter-spacing:.14em}
+  .svc-links a{color:var(--ink);padding:4px 22px;border-left:1px solid #d8c3a8;transition:color .2s}
+  .svc-links a:first-child{border-left:none}
+  .svc-links a:hover{color:var(--red)}
+  .svc-links small{color:var(--gold);font-family:var(--head);margin-right:8px;font-size:15px}
+
   @media (max-width:860px){
     .bar{padding:16px 22px}
     .brand span{display:none}
@@ -247,6 +256,11 @@
     .steps{grid-template-columns:1fr}
     .gallery .inner{padding:40px 24px 30px}
     .svc .inner,.custom .inner{padding:40px 24px}
+    .svc .inner{padding:36px 16px 6px!important}
+    .svc h2{font-size:21px!important;letter-spacing:.04em!important}
+    .svc-links{font-size:14px;letter-spacing:.06em;flex-wrap:nowrap}
+    .svc-links a{padding:4px 14px;white-space:nowrap}
+    .svc-links small{display:none}
     .svc-grid,.cus-grid,.live .forms{grid-template-columns:1fr}
     .mock{grid-template-columns:1fr 1fr}
     .grid.sq{gap:24px 14px}
@@ -323,11 +337,11 @@
 <section class="svc" id="services">
   <div class="inner">
     <h2>三種方式，把祝福帶回家</h2>
-    <div class="svc-grid">
-      <a class="svc-card" href="#works"><small>01</small><b>春聯作品</b><p>手繪斗方與條幅，一張一款</p><span>看作品 →</span></a>
-      <a class="svc-card" href="#custom"><small>02</small><b>春聯訂製</b><p>寫上你指定的吉祥話或店名</p><span>看訂製項目 →</span></a>
-      <a class="svc-card" href="#live"><small>03</small><b>揮春活動</b><p>百貨、企業、親子現場揮毫</p><span>看活動形式 →</span></a>
-    </div>
+    <nav class="svc-links">
+      <a href="#works"><small>01</small>春聯作品</a>
+      <a href="#custom"><small>02</small>春聯訂製</a>
+      <a href="#live"><small>03</small>揮春活動</a>
+    </nav>
   </div>
 </section>
 
