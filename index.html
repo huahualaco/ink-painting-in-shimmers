@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>晨墨間｜2027 羊年春聯</title>
 <meta name="claude:search" content="晨墨間 2027 羊年手寫春聯介紹頁。深紅與墨黑配色的書畫品牌網頁，上方是主視覺與創作故事，下方以斗方格狀展示手繪羊款與書法款春聯，可加入購物車後複製訂單用 LINE 預訂。類似藝術家作品型錄或節慶商品頁。">
-<meta name="description" content="晨墨間 2027 丁未羊年手寫春聯：親筆手繪春聯、春聯訂製與新春揮毫活動。每張親筆、一張一款。">
+<meta name="description" content="晨墨間 2027 丁未羊年手寫春聯：親筆手繪春聯、春聯訂製與新春揮毫活動。每張皆為親筆手寫。">
 <link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +135,20 @@
   .any-t{display:flex;align-items:center;justify-content:center;aspect-ratio:400/1620;width:100%;border:1.5px dashed var(--red);background:rgba(200,40,25,.04);text-decoration:none;box-sizing:border-box}
   .any-t b{writing-mode:vertical-rl;font-family:var(--head);font-weight:300;font-size:clamp(14px,1.4vw,18px);letter-spacing:.3em;line-height:2;color:var(--red)}
   .any-note{font-size:13px;line-height:1.8;letter-spacing:.06em;color:#7a5a48;margin:6px 0 2px}
+  .order{margin-top:64px;padding:40px 44px;background:#fbf6ec;border-top:2px solid var(--red)}
+  .order h3{font-family:var(--head);font-weight:300;color:var(--red);font-size:26px;letter-spacing:.14em;margin-bottom:26px}
+  .steps5{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;counter-reset:st}
+  .steps5 li{counter-increment:st;position:relative;padding-top:42px}
+  .steps5 li::before{content:counter(st,decimal-leading-zero);position:absolute;top:0;left:0;font-family:var(--head);color:var(--gold);font-size:28px;line-height:1}
+  .steps5 b{display:block;font-family:var(--head);font-weight:400;font-size:18px;letter-spacing:.08em;color:var(--ink);margin-bottom:6px}
+  .steps5 p{font-size:14.5px;line-height:1.85;color:#5a4336}
+  .order-info{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:34px 0 28px;padding-top:26px;border-top:1px solid #e3d2bb}
+  .order-info h4{font-family:var(--head);font-weight:400;color:var(--red);font-size:17px;letter-spacing:.12em;margin-bottom:8px}
+  .order-info ul{list-style:none;padding:0}
+  .order-info li{color:var(--ink);padding:8px 0;border-bottom:1px solid #eadcc6;font-size:15px;line-height:1.8}
+  .order-info small{color:#7a5a48;font-size:13px}
+  .order .btn{background:var(--red)}
+  @media(max-width:900px){.order{padding:28px 20px}.steps5{grid-template-columns:1fr;gap:14px}.steps5 li{padding:0 0 0 46px}.order-info{grid-template-columns:1fr;gap:18px}}
   .row-label{font-size:14px;letter-spacing:.2em;color:var(--gold);margin:26px 0 10px}
   .grid.tall .card img{aspect-ratio:400/1620;object-fit:cover;box-shadow:0 1px 2px rgba(60,25,15,.35),0 10px 18px rgba(80,40,20,.18)}
   .card:hover img{transform:scale(1.04)}
@@ -388,7 +402,7 @@
 <main class="works" id="works">
   <div class="num">01</div>
   <h2 style="border-bottom:none;padding-bottom:0">春聯作品</h2>
-  <p class="lead">2027 丁未羊年・手繪原作，每張親筆、一張一款，皆附包裝袋與紙卡。</p>
+  <p class="lead">2027 丁未羊年・手繪原作，每張皆為親筆書寫，同款再寫筆墨略有不同，皆附包裝袋與紙卡。</p>
   <div class="material">
     <img src="works/g/about.jpg" alt="張張純手工高級宣紙春聯" loading="lazy">
     <div>
@@ -467,6 +481,36 @@
       <p>掛起來的樣子（示意）</p>
     </div>
   </div>
+  <div class="order" id="order">
+    <h3>訂購流程</h3>
+    <ol class="steps5">
+      <li><b>選款</b><p>把喜歡的款號加入購物車。訂製款請在備註寫想寫的字，毛孩款附上毛孩照片。</p></li>
+      <li><b>LINE 送出訂單</b><p>按「用 LINE 送出」貼上訂單，並告訴我收件方式。</p></li>
+      <li><b>確認金額</b><p>我回覆總金額（含運費）與匯款帳號。</p></li>
+      <li><b>匯款</b><p>24 小時內匯款並回傳帳號後五碼，訂單成立；逾時自動取消。</p></li>
+      <li><b>出貨</b><p>現貨款 3 天內寄出，訂製款約 7 天完成後寄出，寄出時附查詢單號。</p></li>
+    </ol>
+    <div class="order-info">
+      <div>
+        <h4>收件方式</h4>
+        <ul>
+          <li>郵局寄送、7-11 店到店：運費 $80，含春聯保護包裝</li>
+          <li>滿 $1,500 免運</li>
+          <li>台南工作室自取（地址於 LINE 提供）<br><small>週二至週五 18:00–20:30・週六 14:30–17:30・週日 13:00–15:30</small></li>
+        </ul>
+      </div>
+      <div>
+        <h4>注意事項</h4>
+        <ul>
+          <li>年前最後下單日：2027/1/2（六）</li>
+          <li>過年前未收到春聯，無條件全額退款</li>
+          <li>每張皆為手寫原作，售出後恕不退換</li>
+          <li>毛孩訂製不提供草稿，完成後直接寄出</li>
+        </ul>
+      </div>
+    </div>
+    <a class="btn" href="https://lin.ee/nyVuw0N">用 LINE 下單</a>
+  </div>
 </main>
 
 <section class="custom" id="custom">
@@ -497,13 +541,8 @@
         <p>數量與包裝依需求報價。</p>
       </div>
       <div class="cus how">
-        <h3>訂製流程</h3>
-        <ol>
-          <li>用 LINE 告訴我品項、想寫的字、數量</li>
-          <li>確認內容與報價</li>
-          <li>親筆書寫、包裝</li>
-          <li>寄送或約定取件</li>
-        </ol>
+        <h3>怎麼訂製</h3>
+        <p>用 LINE 告訴我品項、想寫的字與數量，我回覆報價。匯款、出貨與取件方式同<a href="#order">訂購流程</a>，訂製款約 7 天完成。</p>
         <a class="btn" href="https://lin.ee/nyVuw0N">LINE 詢問訂製</a>
       </div>
     </div>
