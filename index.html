@@ -52,7 +52,8 @@
   h1{font-family:var(--head);font-weight:400;font-size:clamp(40px,5.4vw,68px);line-height:1.42;letter-spacing:.06em;margin:36px 0 54px}
   .hero .sub{color:var(--cream);font-family:var(--head);font-size:clamp(20px,2.2vw,26px);letter-spacing:.18em;margin:-34px 0 14px}
   .hero .sub2{color:var(--gold);font-size:15px;letter-spacing:.2em;margin:0 0 40px}
-  .btns{display:flex;align-items:center;gap:28px}
+  .btns{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+  @media(max-width:600px){.btns{gap:18px 22px}.btns .link{white-space:nowrap}}
   .btn{display:inline-block;white-space:nowrap;padding:13px 40px;border:1px solid var(--gold);background:var(--red);color:var(--cream);letter-spacing:.12em}
   .btn:hover{background:#8a221e}
   .link{white-space:nowrap;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:4px;letter-spacing:.1em}
