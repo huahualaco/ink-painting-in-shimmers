@@ -119,6 +119,13 @@
   .about-img{display:block;width:100%;max-width:480px;margin-top:22px;box-shadow:0 10px 24px rgba(80,40,20,.14)}
   .about-img.wide{max-width:100%}
   .lv-sub{font-size:16px;letter-spacing:.1em;color:#7a5a48;margin:-6px 0 18px}
+  .material{display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:center;margin:34px 0 10px;padding:26px;background:#f7efe2;border:1px solid #e3d2bb}
+  .material img{width:100%;display:block}
+  .material h3{font-family:var(--head);font-weight:300;color:var(--red);font-size:22px;letter-spacing:.12em;margin-bottom:10px}
+  .material p{font-size:17px;letter-spacing:.06em;margin-bottom:12px}
+  .material ul{list-style:none;padding:0}
+  .material li{padding:8px 0;border-bottom:1px solid #e3d2bb;font-size:16px;letter-spacing:.06em}
+  @media(max-width:700px){.material{grid-template-columns:1fr;gap:18px;padding:18px}}
   .row-label{font-size:14px;letter-spacing:.2em;color:var(--gold);margin:26px 0 10px}
   .grid.tall .card img{aspect-ratio:400/1620;object-fit:cover;box-shadow:0 1px 2px rgba(60,25,15,.35),0 10px 18px rgba(80,40,20,.18)}
   .card:hover img{transform:scale(1.04)}
@@ -373,6 +380,18 @@
   <div class="num">01</div>
   <h2 style="border-bottom:none;padding-bottom:0">春聯作品</h2>
   <p class="lead">2027 丁未羊年・手繪原作，每張親筆、一張一款，皆附包裝袋與紙卡。</p>
+  <div class="material">
+    <img src="works/g/about.jpg" alt="張張純手工高級宣紙春聯" loading="lazy">
+    <div>
+      <h3>春聯材質</h3>
+      <p>堅持使用宣紙，張張純手工書寫。</p>
+      <ul>
+        <li>華麗精緻燙金</li>
+        <li>毛小孩、店家 IG 即可訂製專屬春聯</li>
+        <li>不怕水、不怕曬，紅整年不褪色</li>
+      </ul>
+    </div>
+  </div>
   <span class="dots under" aria-hidden="true"><svg class="ink"><use href="#s-dot"/></svg><svg class="ink"><use href="#s-dot"/></svg><svg class="ink"><use href="#s-dot"/></svg></span>
 
   <div class="series">
@@ -533,8 +552,6 @@
       <div class="eyebrow">關於晨墨間</div>
       <h2>一張春聯，<br>寫進一個新年願望</h2>
       <p>晨墨間 shimmers 是書畫家吳采穎的春聯品牌。每一款年畫春聯都由她親手繪製，畫裡寫進一個新年願望，貼在門口，就是一家人一整年的祝福。</p>
-      <p>春聯材質堅持宣紙，每一張都是純手工書寫。</p>
-      <img class="about-img" src="works/g/about.jpg" alt="晨墨間 張張純手工高級宣紙春聯" loading="lazy">
       <img class="about-img wide" src="works/g/e4.jpg" alt="晨墨間 書畫體驗、企業團課" loading="lazy">
     </div>
     <ul class="cred">
